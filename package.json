@@ -1,0 +1,22 @@
+{
+  "name": "ts-week1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "day1": "node --test 01-basics.test.ts",
+    "day2": "node --test 02-unions.test.ts",
+    "day3": "node --test 03-generics.test.ts",
+    "weekend": "node --test 04-async.test.ts",
+    "test": "node --test",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.4",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}
