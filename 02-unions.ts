@@ -22,14 +22,10 @@ export interface CccdInfo {
 }
 
 export type ParseError =
-  | "wrong_field_count"
-  | "bad_id"
-  | "bad_date"
-  | "bad_gender";
+  "wrong_field_count" | "bad_id" | "bad_date" | "bad_gender";
 
 export type ParseResult =
-  | { ok: true; info: CccdInfo }
-  | { ok: false; error: ParseError };
+  { ok: true; info: CccdInfo } | { ok: false; error: ParseError };
 
 // 1. "01011990" → "1990-01-01". Return null if it isn't exactly 8 digits.
 //    (Checking the day/month ranges is optional.)

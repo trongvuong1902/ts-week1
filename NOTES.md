@@ -2,13 +2,14 @@
 
 > Source: TypeScript Handbook — Everyday Types, Narrowing, Generics. Write each row in your own words, with a tiny example.
 
-## [Everyday Types]([text](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html))
-| Dart | TypeScript | Note |
-|---|---|---|
-| `String` | `string` | represents string values like "Hello, world"  |
-| `num` (`int`, `double`) | `number` (int or float) |  |
-| `bool` | `boolean` | true/false |
-| `List<T>` | `T[] or Array<T>` | T is generic or any type |
+## [Everyday Types](<[text](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)>)
+
+| Dart                    | TypeScript              | Note                                         |
+| ----------------------- | ----------------------- | -------------------------------------------- |
+| `String`                | `string`                | represents string values like "Hello, world" |
+| `num` (`int`, `double`) | `number` (int or float) |                                              |
+| `bool`                  | `boolean`               | true/false                                   |
+| `List<T>`               | `T[] or Array<T>`       | T is generic or any type                     |
 
 `any`
 TypeScript also has a special type, `any`, that you can use whenever you don’t want a particular value to cause typechecking errors.
@@ -16,21 +17,24 @@ TypeScript also has a special type, `any`, that you can use whenever you don’t
 noImplicitAny: any isn't type-checked. Use compiler flag to flag any implicit any as an error.
 
 ### Functions
+
 ```ts
 // return type annotations
 function name(input: string): string {
-    return input;
+  return input;
 }
 ```
 
 Promise return
+
 ```ts
 async function getFavoriteNumber(): Promise<number> {
-    return 26;
+  return 26;
 }
 ```
 
 Annonymous functions
+
 ```ts
 names.forEach(function (s) {
   console.log(s.toUpperCase());
@@ -42,32 +46,35 @@ names.forEach((s) => {
 });
 ```
 
-
 ### Object Types
+
 the most common sort of type is an object type. To define an object type, list its properties and their types.
 
 ```ts
-function printCoord(pt: {x: number; y: number}) {
-    console.log("The coordinate's x value is " + pt.x);
-    console.log("The coordinate's y value is " + pt.y);
+function printCoord(pt: { x: number; y: number }) {
+  console.log("The coordinate's x value is " + pt.x);
+  console.log("The coordinate's y value is " + pt.y);
 }
-printCoord({x: 3, y: 7});
+printCoord({ x: 3, y: 7 });
 ```
 
 #### Optional Properties
+
 Object types can also specify that some or all of their properties are optional. add a ? after property name:
 when you read from an optional property, you’ll have to check for undefined before using it.
 
 ### Union Types
+
 combine type
-Define: A union type is a type formed from two or more other types, representing values that may be any one of those types. 
+Define: A union type is a type formed from two or more other types, representing values that may be any one of those types.
+
 ```ts
 function printId(id: number | string) {
   console.log("Your ID is: " + id);
 }
 ```
 
-Narrow type by 
+Narrow type by
 typeof x === string | number | boolean
 Array.isArray(x)
 
@@ -80,17 +87,18 @@ function getFirstThree(x: number[] | string) {
 }
 ```
 
-
 ## [Type Aliases](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-aliases)
+
 use a type alias to give a name to any type at all
 type alias can name a union type
 type cannot be re-opened to add new properties
 
-```ts 
+```ts
 type ID = number | string;
 ```
 
 ## Interfaces
+
 like Type aliases
 different: interface could be always extendable
 
@@ -123,11 +131,11 @@ Extending a type via intersections
 ```ts
 type Animal = {
   name: string;
-}
+};
 
 type Bear = Animal & {
   honey: boolean;
-}
+};
 
 const bear = getBear();
 bear.name;
@@ -162,11 +170,11 @@ A type cannot be changed after being created
 ```ts
 type Window = {
   title: string;
-}
+};
 
 type Window = {
   ts: TypeScriptAPI;
-}
+};
 
 // Error: Duplicate identifier 'Window'.
 ```
@@ -182,6 +190,7 @@ const myCanvas = document.getElementById("main_canvas") as HTMLCanvasElement;
 ```
 
 ## Literal Types
+
 You want variable just have specific types value
 
 ```ts
@@ -193,18 +202,21 @@ x = "howdy";
 ```
 
 ## Narrowing
+
 | Dart | TypeScript | Note |
-|---|---|---|
-| | | |
-| | | |
-| | | |
+| ---- | ---------- | ---- |
+|      |            |      |
+|      |            |      |
+|      |            |      |
 
 ## Generics
+
 | Dart | TypeScript | Note |
-|---|---|---|
-|  | `typeof` | |
-| | | |
-| | | |
+| ---- | ---------- | ---- |
+|      | `typeof`   |      |
+|      |            |      |
+|      |            |      |
 
 ## Gotchas (things that surprised me)
+
 - typeof compare to "string", "number", "boolean" and ... in string value
