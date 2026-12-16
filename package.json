@@ -8,7 +8,8 @@
     "day3": "node --test 03-generics.test.ts",
     "weekend": "node --test 04-async.test.ts",
     "test": "node --test",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "lint": "eslint ."
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

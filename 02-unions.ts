@@ -53,7 +53,7 @@ export function toGender(value: string): Gender | null {
 //    - both dates valid, else "bad_date"
 //    - gender is "Nam" or "Nữ", else "bad_gender"
 export function parseCccdQr(raw: string): ParseResult {
-  let fields = raw.split("|").map((s) => s.trim());
+  const fields = raw.split("|").map((s) => s.trim());
   if (fields.length !== 7) {
     return { ok: false, error: "wrong_field_count" };
   }

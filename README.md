@@ -29,7 +29,7 @@ npm run typecheck   # tsc --noEmit, strict mode
 
 - TypeScript in `strict` mode, `module: nodenext`, `verbatimModuleSyntax`
 - Tests: `node:test` + `node:assert/strict` (no Jest needed)
-- ESLint (typescript-eslint) + Prettier: installed, config coming next
+- ESLint (typescript-eslint) + Prettier: installed
 
 ## Next
 
